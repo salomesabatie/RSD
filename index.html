@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FakeMail</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; height: 100vh; overflow: hidden; background: #f3f4f6; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+
+const EMAILS = [
+  {
+    id: 1,
+    from: "Marie Xavier",
+    email: "marie.dupont@gmail.com",
+    avatar: "MD",
+    subject: "Réunion de vendredi — ordre du jour",
+    preview: "Bonjour, voici l'ordre du jour pour notre réunion de vendredi prochain...",
+    body: `Bonjour,
+
+Voici l'ordre du jour pour notre réunion de vendredi prochain à 14h :
+
+1. Bilan du trimestre
+2. Nouveaux objectifs Q3
+3. Recrutement — ouverture de 2 postes
+4. Questions diverses
+
+Merci de me confirmer votre présence avant jeudi.
+
+Cordialement,
+Marie Dupont
+Responsable RH`,
+    date: "2026-05-21, 10:23",
+    unread: true,
+    tag: "University",
+    tagColor: "#3b82f6",
+  },
+  {
+    id: 2,
+    from: "riboclub-students_udes-request@listes.usherbrooke.ca; de la part de; Andrea Rivera Pizana <Andrea.Rivera@usherbrooke.ca>",
+    email: "riboclub-students_udes-request@listes.usherbrooke.ca",
+    avatar: "ARP",
+    subject: "RiboClub Monthly Meeting - June 1st 2026",
+    preview: "Ce mois-ci, plongez dans les nouvelles séries et films exclusifs...",
+    body: `Hello everyone,
+Please find the poster attached for the June RiboClub monthly session.
+If you plan to attend in person, please register for lunch by Monday, May 25th using this link.
+Best,
+Louis-Philippe Chaumont & Andrea Rivera
+RiboClub Student Representatives
+`,
+    date: "Aujourd'hui, 09:15",
+    unread: true,
+    tag: "University",
+    tagColor: "#3b82f6",
+  },
+  {
+    id: 3,
+    from: "Lucas Martin",
+    email: "lucas.martin@hotmail.fr",
+    avatar: "LM",
+    subject: "Re: Anniversaire surprise de Julie",
+    preview: "Super idée ! Je peux apporter le gâteau et m'occuper de la déco...",
+    body: `Super idée !
+
+Je peux apporter le gâteau et m'occuper de la déco si tu veux. J'ai vu une super boulangerie en bas de chez moi qui fait des gâteaux personnalisés.
+
+Pour l'heure, est-ce que 18h ça te convient ? Comme ça on a le temps de tout préparer avant qu'elle arrive.
+
+On invite combien de personnes au total ?
+
+Lucas`,
+    date: "Hier, 18:47",
+    unread: false,
+    tag: "Perso",
+    tagColor: "#10b981",
+  },
+  {
+    id: 4,
+    from: "La Redoute",
+    email: "offres@laredoute.fr",
+    avatar: "LR",
+    subject: "⚡ Vente Flash — jusqu'à -60% ce soir seulement !",
+    preview: "Ne ratez pas notre vente flash ! Des centaines d'articles soldés...",
+    body: `⚡ VENTE FLASH — Ce soir seulement jusqu'à minuit !
+
+Profitez de réductions exceptionnelles sur :
+• Mode femme : -50%
+• Décoration maison : -60%
+• Linge de lit : -40%
+
+Code promo : FLASH60
+
+Offre valable aujourd'hui jusqu'à 23h59. Livraison gratuite dès 50€ d'achat.
+
+L'équipe La Redoute`,
+    date: "Hier, 14:00",
+    unread: false,
+    tag: "Promo",
+    tagColor: "#e11d48",
+  },
+  {
+    id: 5,
+    from: "Banque Populaire",
+    email: "alertes@banquepopulaire.fr",
+    avatar: "BP",
+    subject: "Alerte : mouvement sur votre compte",
+    preview: "Un virement de 350,00 € a été effectué depuis votre compte courant...",
+    body: `Bonjour,
+
+Nous vous informons qu'un mouvement a été enregistré sur votre compte courant :
+
+Type : Virement sortant
+Montant : 350,00 €
+Bénéficiaire : EDF — Contrat 447812
+Date : 10/06/2026
+
+Solde disponible après opération : 1 842,37 €
+
+Si vous n'êtes pas à l'origine de cette opération, contactez immédiatement votre conseiller.
+
+Cordialement,
+Banque Populaire — Service Alertes`,
+    date: "11 juin, 08:01",
+    unread: true,
+    tag: "Banque",
+    tagColor: "#8b5cf6",
+  },
+  {
+    id: 6,
+    from: "Sophie Leclerc",
+    email: "s.leclerc@outlook.com",
+    avatar: "SL",
+    subject: "Compte rendu de notre appel",
+    preview: "Comme convenu lors de notre appel de ce matin, voici le résumé des points abordés...",
+    body: `Bonjour,
+
+Comme convenu lors de notre appel de ce matin, voici le résumé des points abordés :
+
+— Validation du devis n°2026-087 pour un montant de 4 200 € HT
+— Début de la prestation fixé au 23 juin
+— Livraison des maquettes attendue pour le 7 juillet
+— Point de suivi hebdomadaire tous les mardis à 11h
+
+Je vous envoie le contrat à signer en fin de semaine.
+
+Bonne journée,
+Sophie Leclerc
+Chef de projet — Agence Pixel`,
+    date: "10 juin, 11:20",
+    unread: false,
+    tag: "Travail",
+    tagColor: "#3b82f6",
+  },
+  {
+    id: 7,
+    from: "GitHub",
+    email: "noreply@github.com",
+    avatar: "GH",
+    subject: "[GitHub] Your pull request was merged",
+    preview: "Your pull request #142 'feat: add dark mode support' has been merged into main...",
+    body: `Hi there,
+
+Your pull request has been merged! 🎉
+
+Repository: monprojet/app-web
+PR #142: feat: add dark mode support
+Merged into: main
+Merged by: @thomas-dev
+
+Changes summary:
+• 12 files changed
+• 348 additions, 47 deletions
+
+— The GitHub Team`,
+    date: "10 juin, 09:55",
+    unread: false,
+    tag: "Dev",
+    tagColor: "#f59e0b",
+  },
+  {
+    id: 8,
+    from: "Docteur Renard",
+    email: "cabinet.renard@sante.fr",
+    avatar: "DR",
+    subject: "Rappel de votre rendez-vous",
+    preview: "Bonjour, nous vous rappelons votre consultation prévue le 15 juin à 9h30...",
+    body: `Bonjour,
+
+Nous vous rappelons votre consultation médicale :
+
+📅 Date : Lundi 15 juin 2026
+⏰ Heure : 9h30
+📍 Lieu : Cabinet du Dr Renard, 12 rue Pasteur, 69003 Lyon
+👨‍⚕️ Praticien : Dr. François Renard — Médecin généraliste
+
+Merci de vous présenter 5 minutes avant l'heure du rendez-vous et de vous munir de votre carte Vitale.
+
+Cordialement,
+Le secrétariat du cabinet Renard`,
+    date: "09 juin, 16:44",
+    unread: false,
+    tag: "Santé",
+    tagColor: "#06b6d4",
+  },
+];
+
+const FOLDERS = [
+  { name: "Reception box", icon: "📥" },
+  { name: "Sent", icon: "📤" },
+  { name: "Favorites", icon: "⭐" },
+  { name: "Spam", icon: "🚫" },
+  { name: "Trash", icon: "🗑️" },
+];
+
+const { useState } = React;
+
+function App() {
+  const [selected, setSelected] = useState(null);
+  const [activeFolder, setActiveFolder] = useState("Reception box");
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [emails, setEmails] = useState(EMAILS);
+  const [composeOpen, setComposeOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredEmails = emails.filter(e =>
+    e.from.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    e.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    e.preview.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const unreadCount = emails.filter(e => e.unread).length;
+
+  function openEmail(email) {
+    setSelected(email);
+    setEmails(prev => prev.map(e => e.id === email.id ? { ...e, unread: false } : e));
+  }
+
+  return (
+    <div style={{ fontFamily: "'Segoe UI', Arial, sans-serif", height: "100vh", display: "flex", flexDirection: "column", background: "#f3f4f6" }}>
+      {/* Header */}
+      <div style={{ background: "#1e293b", color: "white", padding: "0 20px", height: 56, display: "flex", alignItems: "center", gap: 16, flexShrink: 0 }}>
+        <button onClick={() => setSidebarOpen(!sidebarOpen)} style={{ background: "none", border: "none", color: "white", fontSize: 20, cursor: "pointer", padding: "4px 8px" }}>☰</button>
+        <span style={{ fontWeight: 700, fontSize: 20 }}>📧 Mailbox </span>
+        <div style={{ flex: 1, maxWidth: 500, margin: "0 auto" }}>
+          <input
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            placeholder="Search..."
+            style={{ width: "100%", padding: "8px 16px", borderRadius: 24, border: "none", background: "#334155", color: "white", fontSize: 14, outline: "none", boxSizing: "border-box" }}
+          />
+        </div>
+        <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14 }}>SAE</div>
+      </div>
+
+      <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
+        {/* Sidebar */}
+        {sidebarOpen && (
+          <div style={{ width: 220, background: "#1e293b", color: "#cbd5e1", display: "flex", flexDirection: "column", padding: "12px 0", flexShrink: 0 }}>
+            <div style={{ padding: "0 12px 16px" }}>
+              <button onClick={() => setComposeOpen(true)} style={{ width: "100%", padding: "10px 0", background: "#3b82f6", color: "white", border: "none", borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: "pointer" }}>
+                ✏️ New message
+              </button>
+            </div>
+            {FOLDERS.map(f => (
+              <div key={f.name} onClick={() => { setActiveFolder(f.name); setSelected(null); }}
+                style={{ padding: "10px 16px", cursor: "pointer", display: "flex", alignItems: "center", gap: 10, borderRadius: 6, margin: "1px 8px", background: activeFolder === f.name ? "#334155" : "transparent", color: activeFolder === f.name ? "white" : "#94a3b8", fontSize: 14 }}>
+                <span>{f.icon}</span>
+                <span style={{ flex: 1 }}>{f.name}</span>
+                {f.name === "Reception box" && unreadCount > 0 && (
+                  <span style={{ background: "#3b82f6", color: "white", borderRadius: 12, padding: "1px 8px", fontSize: 12, fontWeight: 700 }}>{unreadCount}</span>
+                )}
+              </div>
+            ))}
+            <div style={{ marginTop: "auto", padding: 16, fontSize: 12, color: "#475569" }}>sherif.abou.elela@mail.ca</div>
+          </div>
+        )}
+
+        {/* Email list */}
+        <div style={{ width: selected ? 320 : "100%", minWidth: 260, background: "white", borderRight: "1px solid #e2e8f0", overflowY: "auto", flexShrink: 0 }}>
+          <div style={{ padding: "16px", borderBottom: "1px solid #e2e8f0" }}>
+            <span style={{ fontWeight: 700, fontSize: 15, color: "#1e293b" }}>
+              {activeFolder} {unreadCount > 0 && <span style={{ color: "#64748b", fontWeight: 400, fontSize: 13 }}>· {unreadCount} unread</span>}
+            </span>
+          </div>
+          {filteredEmails.length === 0 && (
+            <div style={{ padding: 32, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>Aucun e-mail trouvé.</div>
+          )}
+          {filteredEmails.map(email => (
+            <div key={email.id} onClick={() => openEmail(email)}
+              style={{ padding: "14px 16px", borderBottom: "1px solid #f1f5f9", cursor: "pointer", background: selected?.id === email.id ? "#eff6ff" : email.unread ? "#f8fafc" : "white", borderLeft: `3px solid ${selected?.id === email.id ? "#3b82f6" : "transparent"}` }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <div style={{ width: 36, height: 36, borderRadius: "50%", background: `hsl(${email.id * 47 + 180}, 55%, 52%)`, display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: 700, fontSize: 12, flexShrink: 0 }}>{email.avatar}</div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontWeight: email.unread ? 700 : 500, fontSize: 14, color: "#1e293b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{email.from}</span>
+                    <span style={{ fontSize: 11, color: "#94a3b8", flexShrink: 0, marginLeft: 8 }}>{email.date}</span>
+                  </div>
+                  <div style={{ fontSize: 13, color: email.unread ? "#1e293b" : "#475569", fontWeight: email.unread ? 600 : 400, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{email.subject}</div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 2 }}>
+                    <span style={{ fontSize: 12, color: "#94a3b8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>{email.preview}</span>
+                    <span style={{ fontSize: 11, padding: "1px 7px", borderRadius: 10, background: email.tagColor + "20", color: email.tagColor, fontWeight: 600, flexShrink: 0 }}>{email.tag}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Email detail */}
+        {selected ? (
+          <div style={{ flex: 1, background: "white", overflowY: "auto", padding: "32px 40px", minWidth: 0 }}>
+            <div style={{ maxWidth: 700 }}>
+              <button onClick={() => setSelected(null)} style={{ background: "none", border: "1px solid #e2e8f0", padding: "6px 14px", borderRadius: 6, cursor: "pointer", fontSize: 13, color: "#475569", marginBottom: 24 }}>← Retour</button>
+              <h1 style={{ fontSize: 22, fontWeight: 700, color: "#1e293b", margin: "0 0 20px" }}>{selected.subject}</h1>
+              <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 28, paddingBottom: 20, borderBottom: "1px solid #f1f5f9" }}>
+                <div style={{ width: 44, height: 44, borderRadius: "50%", background: `hsl(${selected.id * 47 + 180}, 55%, 52%)`, display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: 700, fontSize: 14, flexShrink: 0 }}>{selected.avatar}</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontWeight: 600, color: "#1e293b", fontSize: 15 }}>{selected.from}</div>
+                  <div style={{ fontSize: 13, color: "#64748b" }}>{selected.email}</div>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ fontSize: 13, color: "#64748b" }}>{selected.date}</div>
+                  <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 10, background: selected.tagColor + "20", color: selected.tagColor, fontWeight: 600 }}>{selected.tag}</span>
+                </div>
+              </div>
+              <div style={{ fontSize: 15, color: "#374151", lineHeight: 1.8, whiteSpace: "pre-wrap" }}>{selected.body}</div>
+              <div style={{ marginTop: 32, display: "flex", gap: 10 }}>
+                <button style={{ padding: "10px 20px", background: "#3b82f6", color: "white", border: "none", borderRadius: 8, fontWeight: 600, cursor: "pointer", fontSize: 14 }}>↩ Répondre</button>
+                <button style={{ padding: "10px 20px", background: "white", color: "#374151", border: "1px solid #e2e8f0", borderRadius: 8, fontWeight: 600, cursor: "pointer", fontSize: 14 }}>↪ Transférer</button>
+                <button style={{ padding: "10px 20px", background: "white", color: "#ef4444", border: "1px solid #fecaca", borderRadius: 8, fontWeight: 600, cursor: "pointer", fontSize: 14, marginLeft: "auto" }}>🗑️ Supprimer</button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#f8fafc", color: "#94a3b8" }}>
+            <div style={{ textAlign: "center" }}>
+              <div style={{ fontSize: 48, marginBottom: 12 }}>📭</div>
+              <div style={{ fontSize: 16, fontWeight: 500 }}>Sélectionnez un e-mail pour le lire</div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Compose modal */}
+      {composeOpen && (
+        <div style={{ position: "fixed", bottom: 20, right: 20, width: 480, background: "white", borderRadius: 12, boxShadow: "0 20px 60px rgba(0,0,0,0.2)", zIndex: 100, overflow: "hidden" }}>
+          <div style={{ background: "#1e293b", color: "white", padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span style={{ fontWeight: 600 }}>Nouveau message</span>
+            <button onClick={() => setComposeOpen(false)} style={{ background: "none", border: "none", color: "white", fontSize: 18, cursor: "pointer" }}>✕</button>
+          </div>
+          <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+            <input placeholder="À" style={{ padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 6, fontSize: 14, outline: "none" }} />
+            <input placeholder="Objet" style={{ padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 6, fontSize: 14, outline: "none" }} />
+            <textarea placeholder="Rédigez votre message..." rows={6} style={{ padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 6, fontSize: 14, resize: "vertical", outline: "none", fontFamily: "inherit" }} />
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+              <button onClick={() => setComposeOpen(false)} style={{ padding: "8px 16px", border: "1px solid #e2e8f0", borderRadius: 6, cursor: "pointer", fontSize: 14, background: "white" }}>Annuler</button>
+              <button style={{ padding: "8px 20px", background: "#3b82f6", color: "white", border: "none", borderRadius: 6, fontWeight: 600, cursor: "pointer", fontSize: 14 }}>Envoyer ✉️</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
