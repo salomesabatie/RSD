@@ -895,7 +895,6 @@ function App() {
 
   const selectedEmail = emails.find(e => e.id === selectedId);
 
-  // Tri décroissant basé sur la chaîne de caractères ISO-like "AAAA-MM-JJ, HH:MM"
   const sortedEmails = [...emails].sort((a, b) => b.date.localeCompare(a.date));
 
   const filteredEmails = sortedEmails.filter(e => {
@@ -962,7 +961,7 @@ function App() {
         return {
           ...e,
           preview: "Me: " + replyBody.substring(0, 40) + "...",
-          date: currentTimestamp, // Remonter le thread en haut de la pile à la réception d'une réponse
+          date: currentTimestamp,
           replies: [...e.replies, newReply]
         };
       }
@@ -1032,7 +1031,6 @@ function App() {
                   </div>
                   <div style={{ fontSize: 13, fontWeight: email.unread ? 600 : 400, textOverflow:"ellipsis", overflow:"hidden", whiteSpace:"nowrap" }}>{email.subject}</div>
                   
-                  {/* ZONE APERÇU MODIFIÉE POUR INCLURE LE TAG */}
                   <div style={{ fontSize: 12, color: "#64748b", display: "flex", flexDirection: "column", gap: 4, marginTop: 2 }}>
                     <div style={{ textOverflow:"ellipsis", overflow:"hidden", whiteSpace:"nowrap" }}>
                       {email.replies.length > 0 && <span style={{color:"#3b82f6", fontWeight:700}}>[{email.replies.length + 1}] </span>}
@@ -1044,7 +1042,6 @@ function App() {
                       </span>
                     )}
                   </div>
-
                 </div>
               </div>
             </div>
@@ -1057,7 +1054,6 @@ function App() {
             <div style={{ maxWidth: 700, margin: "0 auto" }}>
               <button onClick={() => setSelectedId(null)} style={{ background: "none", border: "1px solid #e2e8f0", padding: "6px 14px", borderRadius: 6, cursor: "pointer", marginBottom: 20 }}>← Back</button>
               
-              {/* ZONE DU SUJET MODIFIÉE POUR INTEGRER LE BADGE DE TAG PRINCIPAL */}
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20, flexWrap: "wrap" }}>
                 <h1 style={{ fontSize: 20, fontWeight: 700 }}>{selectedEmail.subject}</h1>
                 {selectedEmail.tag && (
@@ -1073,8 +1069,22 @@ function App() {
                 {activeFolder !== "Trash" && <button onClick={() => moveEmail(selectedEmail.id, "Trash")} style={{ padding: "6px 12px", borderRadius: 4, border: "1px solid #ccc", cursor:"pointer", backgroundColor: "#fee2e2", color: "#ef4444" }}>🗑️ Delete</button>}
               </div>
 
-              {/* Historique des réponses imbriquées (Ordre chronologique ascendant à l'intérieur du fil) */}
-              {selectedEmail.replies.map((reply) => (
+              {/* 1. Message original (Racine du fil) avec la liste des destinataires remise en place */}
+              <div style={{ border: "1px solid #cbd5e1", borderRadius: 8, padding: 20, marginBottom: 24, boxShadow: "0 1px 3px rgba(0,0,0,0.05)", backgroundColor: "#ffffff" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12, fontSize: 13, color: "#64748b" }}>
+                  <div>
+                    <strong>{selectedEmail.from}</strong> &lt;{selectedEmail.email}&gt;
+                    <div style={{ marginTop: 4, fontSize: 12, color: "#475569" }}>
+                      <strong>To:</strong> {Array.isArray(selectedEmail.to) ? selectedEmail.toEmail.join(', ') : selectedEmail.to + ` <${selectedEmail.toEmail}>`}
+                    </div>
+                  </div>
+                  <div style={{ textAlign: "right" }}>{selectedEmail.replies.length > 0 ? "Original Message" : selectedEmail.date}</div>
+                </div>
+                <div style={{ whiteSpace: "pre-wrap", fontSize: 15, color: "#1e293b", lineHeight: 1.5 }}>{selectedEmail.body}</div>
+              </div>
+
+              {/* 2. Historique des réponses successives par ordre chronologique */}
+              {[...selectedEmail.replies].sort((a, b) => a.date.localeCompare(b.date)).map((reply) => (
                 <div key={reply.id} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 8, padding: 16, marginBottom: 16 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#64748b" }}>
                     <div><strong>{reply.from}</strong> &lt;{reply.email}&gt;</div>
@@ -1084,25 +1094,13 @@ function App() {
                 </div>
               ))}
 
-              {/* Message Actuel ou Dernier Message Reçu */}
-              <div style={{ border: "1px solid #cbd5e1", borderRadius: 8, padding: 20, marginBottom: 24, boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12, fontSize: 13, color: "#64748b" }}>
-                  <div>
-                    <strong>{selectedEmail.from}</strong> &lt;{selectedEmail.email}&gt;
-                    <div style={{ marginTop: 2 }}>To: {Array.isArray(selectedEmail.to) ? selectedEmail.to.join(', ') : selectedEmail.to}</div>
-                  </div>
-                  <div style={{ textAlign: "right" }}>{selectedEmail.date}</div>
-                </div>
-                <div style={{ whiteSpace: "pre-wrap", fontSize: 15, color: "#1e293b", lineHeight: 1.5 }}>{selectedEmail.body}</div>
-              </div>
-
               {/* Zone de réponse rapide */}
               {activeFolder !== "Trash" && (
                 <div style={{ marginTop: 20 }}>
                   <textarea
                     value={replyBody}
                     onChange={e => setReplyBody(e.target.value)}
-                    placeholder={`Reply to ${selectedEmail.from}...`}
+                    placeholder={`Reply to the conversation...`}
                     rows="4"
                     style={{ width: "100%", padding: 12, borderRadius: 8, border: "1px solid #cbd5e1", outline: "none", fontSize: 14, resize: "vertical" }}
                   />
