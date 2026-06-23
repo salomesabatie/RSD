@@ -16,40 +16,185 @@
   <div id="root"></div>
   <script type="text/babel">
 
-const EMAILS = [
+const INITIAL_EMAILS = [
   {
     id: 1,
-    from: "Marie Xavier",
-    email: "marie.dupont@gmail.com",
-    avatar: "MD",
-    subject: "Réunion de vendredi — ordre du jour",
-    preview: "Bonjour, voici l'ordre du jour pour notre réunion de vendredi prochain...",
-    body: `Bonjour,
+    from: "Me",
+    email: "sherif.abou.elela@mail.ca",
+    avatar: "SAE",
+    to: "Chantale Simard", 
+    toEmail: "Chantale.Simard@Usherbrooke.ca",
+    subject: "Poster-Riboclub meeting",
+    preview: "Me: Please print these posters...",
+    body: `Hello Chantale,  
 
-Voici l'ordre du jour pour notre réunion de vendredi prochain à 14h :
+Please print these posters for our next RiboClub meeting tomorrow. I will send my student to collect them. 
 
-1. Bilan du trimestre
-2. Nouveaux objectifs Q3
-3. Recrutement — ouverture de 2 postes
-4. Questions diverses
-
-Merci de me confirmer votre présence avant jeudi.
-
-Cordialement,
-Marie Dupont
-Responsable RH`,
-    date: "2026-05-21, 10:23",
-    unread: true,
+Sherif `,
+    date: "2026-05-28, 16:59",
+    unread: false,
     tag: "University",
     tagColor: "#3b82f6",
+    folder: "Sent",
+    replies: [
+      {
+        id: 101,
+        from: "Chantale Simard",
+        email: "Chantale.Simard@Usherbrooke.ca",
+        avatar: "CS",
+        body: `Sherif, the RiboClub is tomorrow morning and you are sending me this at the very end of the day?! 
+
+You know perfectly well that large-format printing takes time and that I already have a massive backlog for this event. I will try to squeeze them in between two other jobs, but I absolutely cannot promise they will be ready for tomorrow morning. Next time, please give me at least 48 hours' notice like everyone else.
+
+Chantale`,
+        date: "2026-05-28, 17:00"
+      }
+    ]
   },
   {
     id: 2,
-    from: "riboclub-students_udes-request@listes.usherbrooke.ca; de la part de; Andrea Rivera Pizana <Andrea.Rivera@usherbrooke.ca>",
-    email: "riboclub-students_udes-request@listes.usherbrooke.ca",
-    avatar: "ARP",
-    subject: "RiboClub Monthly Meeting - June 1st 2026",
-    preview: "Ce mois-ci, plongez dans les nouvelles séries et films exclusifs...",
+    from: "EM",
+    email: "em@mail.ca",
+    avatar: "EM",
+    to: "Me", 
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Incubator",
+    preview: "EM: If anyone should be reported...",
+    body: `Hello Sheriff,
+
+When he retired, you know he left it to me!
+I will walk over to your building and take it myself! Me and my student!
+
+EM
+`,
+    date: "2026-06-18, 11:07",
+    unread: true,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Inbox",
+    replies: [
+      {
+        id: 201,
+        from: "Me",
+        email: "sherif.abou.elela@mail.ca",
+        avatar: "SAE",
+        body: `How dare you! The audacity to come into my lab, after everything I have given you!
+
+If you dare touch it, I will go to the head of the department about this! 
+
+Sherif`,
+        date: "2026-06-18, 11:19"
+      },
+      {
+        id: 202,
+        from: "Me",
+        email: "sherif.abou.elela@mail.ca",
+        avatar: "SAE",
+        body: `You took it! I am reporting you this instant! You better watch your back... and keep your lab doors locked...
+
+Oh, and your student taking my class, if they choose my question during the exam, I WILL fail them!!
+
+Sherif`,
+        date: "2026-06-18, 11:21"
+      },
+      {
+        id: 203,
+        from: "EM",
+        email: "em@mail.ca",
+        avatar: "EM",
+        body: `If anyone should be reported, it should be you!
+
+I have faith in my student, she’s a smart cookie.
+
+EM
+`,
+        date: "2026-06-18, 11:24"
+      }
+    ]
+  },
+  {
+    id: 3,
+    from: "Me",
+    email: "sherif.abou.elela@mail.ca",
+    avatar: "SAE",
+    to: "BCH718 Students", 
+    toEmail: "list.BCH718.students@mail.ca",
+    subject: "BCH718 Exam",
+    preview: "Me: Dear students of BCH718...",
+    body: `Dear students of BCH718,  
+
+Note that my question will be extremely difficult to answer! 
+
+I recommend reading more about polysomes... 
+Sherif`,
+    date: "2026-04-15, 18:47",
+    unread: false,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Sent",
+    replies: [
+      {
+        id: 301,
+        from: "Leo Eusebi",
+        email: "Leo.Eusebi@usherbrooke.ca",
+        avatar: "LE",
+        body: "Hello Sherif, your class didn't even cover polysomes, this is unfair! Leo",
+        date: "2026-04-16, 09:10"
+      }, 
+      {
+        id: 302,
+        from: "Verena Schmidt",
+        email: "Verena.Schmidt@usherbrooke.ca",
+        avatar: "VS",
+        body: "Hi, since you know that your question is going to be extremly difficult, why don't you change it to make it easier ? Verena",
+        date: "2026-04-17, 12:35"
+      },  
+      { 
+        id: 303,
+        from: "Emma Delannoy",
+        email: "Emma.Delannoy@usherbrooke.ca",
+        avatar: "ED",
+        body: "Dear Sherif, I agree with the other students. In my opinion you should ask a question on a subject you actually covered during class... Best regards, Emma",
+        date: "2026-04-17, 14:00"
+      },  
+      { 
+        id: 304,
+        from: "Me",
+        email: "sherif.abou.elela@mail.ca",
+        avatar: "SAE",
+        body: "As far as I am concerned, I am the teacher here and I am the one making the decisions regarding this exam. In fact, I was being very kind by giving you a heads-up that the question will be on polysomes. I suggest you use your remaining time to study the material rather than questioning my decisions. Sherif",
+        date: "2026-04-18, 07:59"
+      }
+    ]
+  },
+  {
+    id: 4, 
+    from: "Me",
+    email: "sherif.abou.elela@mail.ca",
+    avatar: "SAE",
+    to: "Pui-Yan-Jasmine Tsang", 
+    toEmail: "Pui-Yan-Jasmine.Tsang@USherbrooke.ca",
+    subject: "Western blot",
+    preview: "Jasmine, this WB is pure garbage...",
+    body: `Jasmine, this WB is pure garbage ! Fix this now, the paper will not write itself. 
+    
+Sherif`,
+    date: "2026-06-22, 14:00",
+    unread: false,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Sent",
+    replies: []
+  },
+  {
+    id: 5, 
+    from: "Andrea Rivera Pizana",
+    email: "Andrea.Rivera@usherbrooke.ca",
+    avatar: "AR",
+    to: ["RiboClub Monthly", "riboclub-students_udes"],
+    toEmail: ["riboclub-monthly-seminars-pi@listes.usherbrooke.ca", "riboclub-students_udes@listes.usherbrooke.ca"],
+    subject: "Riboclub Monthly Session - June 1st, 2026",
+    preview: "Hello everyone, Please find the poster attached...",
     body: `Hello everyone,
 Please find the poster attached for the June RiboClub monthly session.
 If you plan to attend in person, please register for lunch by Monday, May 25th using this link.
@@ -57,223 +202,774 @@ Best,
 Louis-Philippe Chaumont & Andrea Rivera
 RiboClub Student Representatives
 `,
-    date: "Aujourd'hui, 09:15",
-    unread: true,
+    date: "2026-05-21, 10:23",
+    unread: false,
     tag: "University",
     tagColor: "#3b82f6",
+    folder: "Inbox",
+    replies: []
   },
   {
-    id: 3,
-    from: "Lucas Martin",
-    email: "lucas.martin@hotmail.fr",
-    avatar: "LM",
-    subject: "Re: Anniversaire surprise de Julie",
-    preview: "Super idée ! Je peux apporter le gâteau et m'occuper de la déco...",
-    body: `Super idée !
+    id: 6, 
+    from: "PCR Biosystems",
+    email: "hello@email.pcrbio.com",
+    avatar: "PB",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Fix common qPCR problems with this free tool",
+    preview: "<https://footprint.email.pcrbio.com...",
+    body: `Products | Applications | Resources
+__________________________________________________
 
-Je peux apporter le gâteau et m'occuper de la déco si tu veux. J'ai vu une super boulangerie en bas de chez moi qui fait des gâteaux personnalisés.
+Dear Sherif, 
 
-Pour l'heure, est-ce que 18h ça te convient ? Comme ça on a le temps de tout préparer avant qu'elle arrive.
+We know how frustrating qPCR troubleshooting can be with ambiguous amplification plots, inconsistent Cq values, or no signal at all. That’s why we’ve developed a free interactive qPCR Troubleshooting Tool to help you quickly pinpoint common problems and improve your assay performance. 
 
-On invite combien de personnes au total ?
+Whether you're dealing with unexpected results, low efficiency, or poor reproducibility, our tool guides you through step-by-step diagnostics based on your specific symptoms.
 
-Lucas`,
-    date: "Hier, 18:47",
+🔍 What you’ll get: 
+• Instant troubleshooting based on your qPCR issue
+• Clear explanations and suggested solutions
+• Tips tailored to dye- and probe-based assays
+
+Get your experiments back on track fast!
+
+[ EXPLORE THE qPCR TOOL ]
+
+__________________________________________________
+
+Check out our new Instagram and TikTok channels for a steady stream of fun videos!
+LinkedIn | Instagram | TikTok | Facebook | X | YouTube
+
++1 484-540-9108 | pcrbio.com
+Copyright © 2026 PCR Biosystems LLC., All rights reserved.
+987 Old Eagle School Road, Suite 709, Wayne, Pennsylvania 19087, USA
+
+View in your browser | Subscription Preferences | Unsubscribe`,
+    date: "2026-06-17, 06:38",
     unread: false,
-    tag: "Perso",
-    tagColor: "#10b981",
-  },
-  {
-    id: 4,
-    from: "La Redoute",
-    email: "offres@laredoute.fr",
-    avatar: "LR",
-    subject: "⚡ Vente Flash — jusqu'à -60% ce soir seulement !",
-    preview: "Ne ratez pas notre vente flash ! Des centaines d'articles soldés...",
-    body: `⚡ VENTE FLASH — Ce soir seulement jusqu'à minuit !
-
-Profitez de réductions exceptionnelles sur :
-• Mode femme : -50%
-• Décoration maison : -60%
-• Linge de lit : -40%
-
-Code promo : FLASH60
-
-Offre valable aujourd'hui jusqu'à 23h59. Livraison gratuite dès 50€ d'achat.
-
-L'équipe La Redoute`,
-    date: "Hier, 14:00",
-    unread: false,
-    tag: "Promo",
-    tagColor: "#e11d48",
-  },
-  {
-    id: 5,
-    from: "Banque Populaire",
-    email: "alertes@banquepopulaire.fr",
-    avatar: "BP",
-    subject: "Alerte : mouvement sur votre compte",
-    preview: "Un virement de 350,00 € a été effectué depuis votre compte courant...",
-    body: `Bonjour,
-
-Nous vous informons qu'un mouvement a été enregistré sur votre compte courant :
-
-Type : Virement sortant
-Montant : 350,00 €
-Bénéficiaire : EDF — Contrat 447812
-Date : 10/06/2026
-
-Solde disponible après opération : 1 842,37 €
-
-Si vous n'êtes pas à l'origine de cette opération, contactez immédiatement votre conseiller.
-
-Cordialement,
-Banque Populaire — Service Alertes`,
-    date: "11 juin, 08:01",
-    unread: true,
-    tag: "Banque",
-    tagColor: "#8b5cf6",
-  },
-  {
-    id: 6,
-    from: "Sophie Leclerc",
-    email: "s.leclerc@outlook.com",
-    avatar: "SL",
-    subject: "Compte rendu de notre appel",
-    preview: "Comme convenu lors de notre appel de ce matin, voici le résumé des points abordés...",
-    body: `Bonjour,
-
-Comme convenu lors de notre appel de ce matin, voici le résumé des points abordés :
-
-— Validation du devis n°2026-087 pour un montant de 4 200 € HT
-— Début de la prestation fixé au 23 juin
-— Livraison des maquettes attendue pour le 7 juillet
-— Point de suivi hebdomadaire tous les mardis à 11h
-
-Je vous envoie le contrat à signer en fin de semaine.
-
-Bonne journée,
-Sophie Leclerc
-Chef de projet — Agence Pixel`,
-    date: "10 juin, 11:20",
-    unread: false,
-    tag: "Travail",
-    tagColor: "#3b82f6",
+    tag: "Publicity",
+    tagColor: "#f59e0b",
+    folder: "Spam",
+    replies: []
   },
   {
     id: 7,
-    from: "GitHub",
-    email: "noreply@github.com",
-    avatar: "GH",
-    subject: "[GitHub] Your pull request was merged",
-    preview: "Your pull request #142 'feat: add dark mode support' has been merged into main...",
-    body: `Hi there,
+    from: "Air Canada",
+    email: "confirmation@aircanada.ca",
+    avatar: "AC",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Air Canada – Booking Confirmation (Booking Reference: KX82W9) ✈️",
+    preview: "Thank you for choosing Air Canada. Your booking is confirmed...",
+    body: `AIR CANADA 🍁
+Your booking is confirmed. Thank you for choosing Air Canada!
+____________________________________________________________________
 
-Your pull request has been merged! 🎉
+Booking Reference: KX82W9
+Passenger: Sherif Abou Elela
 
-Repository: monprojet/app-web
-PR #142: feat: add dark mode support
-Merged into: main
-Merged by: @thomas-dev
+OUTBOUND FLIGHT | Saturday, June 27, 2026
 
-Changes summary:
-• 12 files changed
-• 348 additions, 47 deletions
+Flight: AC942 (Air Canada Signature Class / First Class)
+• Depart: Montreal-Trudeau Int'l (YUL) – 08:15 AM
+• Arrive: Punta Cana Int'l (PUJ), Dominican Republic – 12:45 PM
 
-— The GitHub Team`,
-    date: "10 juin, 09:55",
-    unread: false,
-    tag: "Dev",
-    tagColor: "#f59e0b",
+Status: Confirmed 🟢
+Seat: 2A (Window, Lie-flat pod)
+Baggage Allowance: 2 Checked bags (Complimentary - Priority Handling)
+Priority Benefits: Priority Check-in, Priority Boarding (Zone 1), Maple Leaf Lounge Access included 🥂
+
+____________________________________________________________________
+
+TRAVEL INFORMATION:
+• Check-in online starting 24 hours before your flight or use the Priority Check-in counters at YUL.
+• As a Signature Class passenger, you are invited to enjoy the Air Canada Maple Leaf Lounge prior to departure.
+• Please arrive at Montreal-Trudeau airport (YUL) 3 hours prior to departure for international flights.
+• Ensure your passport is valid for the duration of your stay.
+
+Thank you for flying with us. Have a wonderful and luxurious trip to the Caribbean!
+
+Air Canada Premium Services
+This is an automated email. Please do not reply directly to this message.
+View our privacy policy | Manage my booking`,
+    date: "2026-06-24, 10:14",
+    unread: true,
+    tag: "Personal",
+    tagColor: "#10b981", 
+    folder: "Inbox",
+    replies: []
   },
   {
     id: 8,
-    from: "Docteur Renard",
-    email: "cabinet.renard@sante.fr",
-    avatar: "DR",
-    subject: "Rappel de votre rendez-vous",
-    preview: "Bonjour, nous vous rappelons votre consultation prévue le 15 juin à 9h30...",
-    body: `Bonjour,
+    from: "Imene Khettab",
+    email: "imene.khettab@dmarkbio.com",
+    avatar: "IK",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "RNA Kits Promotion & Lab Supplies - From D-Mark Biosciences",
+    preview: "Dear Dr. Abou Elela, I hope this email finds you well...",
+    body: `Dear Dr. Abou Elela,
+ 
+I hope this email finds you well. This is Imene from D-Mark Biosciences. I wanted to reach out to your lab and introduce our company and our current offerings which might fit with your workflows.
 
-Nous vous rappelons votre consultation médicale :
+We are a Canadian Omics supplier Based in Ontario with a large product portfolio. I am an extension of the team in Eastern Canada in addition to our Montreal based Genomics specialist, Richard McElligott, and we are both delighted to make your acquaintance.
+ 
+I personally handle lab consumables, DNA and RNA PCR/Sequencing reagents, Freezers and Cryostorage and often times gets directed to lab assistants for more in-depth support.
+I welcome you to steer this conversation in whichever direction you see fit.
 
-📅 Date : Lundi 15 juin 2026
-⏰ Heure : 9h30
-📍 Lieu : Cabinet du Dr Renard, 12 rue Pasteur, 69003 Lyon
-👨‍⚕️ Praticien : Dr. François Renard — Médecin généraliste
+The link bellow will take you to our current Macherey-Nagel RNA kits Promotion, I hope it serves you well.
+ 
+Ending June 30th (extraction, purification, stabilization, clean-up, dual extraction kits).
+[ VIEW THE Q2 FLYER RNA PROMO 2026 ]
+ 
+Nice to e-meet you.
+Imene
+ 
+__________________________________________________
 
-Merci de vous présenter 5 minutes avant l'heure du rendez-vous et de vous munir de votre carte Vitale.
-
-Cordialement,
-Le secrétariat du cabinet Renard`,
-    date: "09 juin, 16:44",
-    unread: false,
-    tag: "Santé",
-    tagColor: "#06b6d4",
-  },
+Imene Khettab | MSc (Cell. & Path. Biol.)
+Sales support executive - Eastern Canada
+Main office: 35 Grand Marshall Drive, Ontario, Canada M1B 5W9
+imene.khettab@dmarkbio.com
+Direct: 647.697.7109 | Office: 416.297.8220 | Toll Free: 1.800.784.7485
+dmarkbio.com | LinkedIn`,
+    date: "2026-06-17, 09:41",
+    unread: true,
+    tag: "Publicity",
+    tagColor: "#f59e0b", 
+    folder: "Spam",
+    replies: []
+  }, 
   {
     id: 9,
-    from: "Louis-Philippe & Andrea",
-    email: "Louis-Philippe.Chaumont@USherbrooke.ca",
-    avatar: "LA",
-    subject: "RiboClub Social Day 2026",
-    preview: "This is a friendly reminder to register for the upcoming RiboClub Social Day by June 8th.",
-    body: `Hello everyone,
+    from: "Me",
+    email: "sherif.abou.elela@mail.ca",
+    avatar: "SAE",
+    to: "Marc-André Lauzon",
+    toEmail: "marcandre.lauzon@thermofisher.com",
+    subject: "Urgent Quote: Heracell VIOS CO2 Incubator - Université de Sherbrooke",
+    preview: "Me: I need an urgent quote for a new CO2 incubator...",
+    body: `Dear Marc-André,
 
-This is a friendly reminder to register for the upcoming RiboClub Social Day by June 8th.
-Please see the message below for the registration form and the carpool sign-up.
+I need an urgent quote for a new CO2 incubator for my lab. 
 
-Thank you!
-Louis-Philippe & Andrea
+To be completely frank with you, someone has just literally stolen mine from my lab under the pretense of a inheritance dispute over a retired colleague's equipment. They walked in and took it, leaving my current cell cultures and projects completely stranded. 
 
-________________________________
-From: Louis-Philippe Chaumont <Louis-Philippe.Chaumont@USherbrooke.ca>
-Sent: Monday, May 11, 2026 1:45:47 PM
-Subject: RiboClub Social Day 2026
+I need a replacement model as soon as possible—ideally something equivalent to our old Heracell unit. What do you have in stock in your Canadian warehouse that can be shipped to Sherbrooke immediately? Time is of the essence here, as I cannot afford to lose our ongoing experiments. 
 
-Dear RiboClub members,
+Please send me options and pricing today so I can force the paperwork through financial services.
 
-We are excited to invite you to the 2026 RiboClub Social Day on Thursday, June 25th, from 9:00 to 17:00 at the Manoir des Sables in Orford.
+Thank you,
 
-Every summer, we gather to celebrate our recent achievements, welcome new members, and enjoy time together outside the lab. This year's event features guest speakers in the morning followed by lunch and afternoon activities centered around our 2026 theme: Forensic Science.
+Sherif`,
+    date: "2026-06-19, 08:45", 
+    unread: false,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Sent", 
+    replies: [
+      {
+        id: 901,
+        from: "Marc-André Lauzon",
+        email: "marcandre.lauzon@thermofisher.com",
+        avatar: "ML",
+        body: `Hi Sherif,
+ 
+I am so sorry to hear about the incredibly frustrating situation in your department. I have never heard of someone "confiscating" or walking away with an active lab's incubator like that! I completely understand the urgency to protect your current cell cultures.
 
-Please register here (https://docs.google.com/forms/...) by June 8th. You can find the full schedule in the attached poster, and we encourage you to use the carpooling link if you can offer a ride.`,
-    date: "11 mai, 13:45",
+As requested, I have put a high-priority rush on this quote for the Heracell™ VIOS 160i CO2 Incubator (Stainless Steel inner chamber, single chamber model). 
+
+Since you need this operational immediately to replace the stolen one, I managed to secure an extra 15% academic discount from our regional manager, bringing the total down. I also verified with our warehouse in Ontario: we have 2 units in stock right now. If you can get the department or financial services to approve the PO (Purchase Order) by tomorrow morning, I can have it on a delivery truck heading to Sherbrooke by Thursday.
+
+Let me know if you need any adjustments to the technical specifications to bypass your department head's delay.
+
+Best regards,
+
+Marc-André Lauzon
+Senior Account Manager - Quebec Universities
+Thermo Fisher Scientific | Fisher Scientific
+marcandre.lauzon@thermofisher.com | Cell: 514-555-8234`,
+        date: "2026-06-19, 14:22" 
+      },
+      {
+        id: 902,
+        from: "Me",
+        email: "sherif.abou.elela@mail.ca",
+        avatar: "SAE",
+        body: `Hi Marc-André,
+
+Thank you for the quick turnaround. Yes, the situation is completely unacceptable and childish. Someone literally walked into my lab and took equipment that my students and I have been using for years, claiming it belonged to a retired colleague. I am escalating this to the department, but in the meantime, my science cannot stop. 
+
+The specifications for the Heracell VIOS 160i look perfect. I need the copper interior if that speeds up the anti-contamination validation, but if stainless steel is what's in stock, I will take it. 
+
+Please send the formal quote directly to my email and CC my lab manager. I will personally fast-track the Purchase Order through the faculty's finance office today so we can get it by Thursday. I cannot look at that empty space in my lab for another week.
+
+Thank you for the discount, I appreciate your help in this crisis.
+
+Sherif`,
+        date: "2026-06-19, 15:15" 
+      }
+    ]
+  }, 
+  {
+    id: 10,
+    from: "UdeS Facilities Management",
+    email: "facilities-notif@usherbrooke.ca",
+    avatar: "FM",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "[Reminder] Notice of Temporary Hot Water Interruption - Pavilion Z8",
+    preview: "Please note that due to scheduled plumbing maintenance...",
+    body: `Hello,
+
+This is a reminder regarding the planned interruption of the hot water supply in Pavilion Z8, scheduled for Saturday, June 20, 2026, between 06:00 AM and 02:00 PM. 
+
+This shutdown is required to perform preventive maintenance on the main piping system. Emergency showers and eye-wash stations will remain functional, but water pressure might be slightly reduced. We invite you to take the necessary precautions for any ongoing experiments.
+
+Thank you for your cooperation,
+
+Facilities Management Service
+Université de Sherbrooke
+http://www.usherbrooke.ca/immeubles`,
+    date: "2026-06-19, 09:00",
+    unread: false,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Trash",
+    replies: []
+  },
+  {
+    id: 11,
+    from: "Editor - Journal of RNA Research",
+    email: "editor@scipub-openaccess.net",
+    avatar: "OA",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Invitation to Publish: Special Issue on Molecular Biology",
+    preview: "Dear Dr. Sherif Abou Elela, We read your paper with interest...",
+    body: `Dear Dr. Sherif Abou Elela,
+
+Based on your eminent contributions to the field of biochemistry, we would like to invite you to submit an original research article or review paper to our upcoming special issue: "Advances in Modern Molecular Dynamics".
+
+Our journal guarantees a rapid peer-review process (within 7 days) and immediate publication online upon acceptance. The article processing fee (APC) for this special issue is only $1850 USD. 
+
+The submission deadline is June 30, 2026. If you are interested, please reply to this email with your manuscript attached.
+
+Best regards,
+Dr. Fiona Miller
+Editorial Board | Science Publishing Open Access
+www.scipub-openaccess.net`,
+    date: "2026-06-22, 03:14",
+    unread: false,
+    tag: "Publicity",
+    tagColor: "#f59e0b",
+    folder: "Trash",
+    replies: []
+  },
+  {
+    id: 12,
+    from: "Leucan Estrie",
+    email: "info@leucan-estrie.org",
+    avatar: "LE",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Thank you for your support - Leucan Shaved Head Challenge Sherbrooke 🎯",
+    preview: "Hello Sherif, On behalf of the entire Leucan Estrie team...",
+    body: `Hello Sherif,
+
+On behalf of the entire Leucan Estrie team and children fighting cancer, we would like to warmly thank you for your interest in the Shaved Head Challenge that took place recently in Sherbrooke.
+
+Although this year's campaign has now concluded, donations remain open to support families across the Estrie region. Thanks to leaders in the university community like you, we can continue to offer essential psychological and financial support services.
+
+You will find attached the final financial report for the Sherbrooke event if you wish to review the impact made by our community.
+
+Thank you again, and we look forward to seeing you for the 2027 edition!
+
+The Leucan Estrie Team
+Sherbrooke, Québec
+www.tetesrasees.com`,
+    date: "2026-06-15, 11:40",
+    unread: false,
+    tag: "Personal",
+    tagColor: "#10b981",
+    folder: "Trash",
+    replies: []
+  }, 
+  {
+    id: 13,
+    from: "Louis-Philippe Chaumont",
+    email: "Louis-Philippe.Chaumont@usherbrooke.ca",
+    avatar: "LC",
+    to: ["riboclub-students_udes", "riboclub-assistants-rech_udes", "Me", "Benoît Chabot", "Benoit Laurent", "Brendan Bell", "Michelle Scott", "François Bachand", "Jean-Philippe Brosseau", "Éric Massé", "Evan Andre Mercier", "Taha Azad", "Karine Choquet", "Mathieu Quesnel-Vallières"],
+    toEmail: ["riboclub-students_udes@listes.usherbrooke.ca", "riboclub-assistants-rech_udes@listes.usherbrooke.ca", "sherif.abou.elela@mail.ca","benoît.chabot@usherbrooke.ca","benoit.laurent@usherbrooke.ca", "brendan.bell@usherbrooke.ca", "michelle.scott@usherbrooke.ca", "françois.bachand@usherbrooke.ca", "jean-philippe.brosseau@usherbrooke.ca", "eric.masse@usherbrooke.ca", "evan.mercier@usherbrooke.ca", "taha.azad@usherbrooke.ca", "karine.choquet@usherbrooke.ca", "mathieu.quesnel-vallières@usherbrooke.ca"],
+    subject: "RE: [riboclub-students_udes] RiboClub Social Day 2026",
+    preview: "Louis-Philippe: Hi everyone, This is a reminder for the 2026 RiboClub...",
+    body: `Hi everyone,
+ 
+This is a reminder for the 2026 RiboClub Social Day that will take place this Thursday, starting at 9:00 at Manoir des Sables.
+ 
+Please find attached the poster for the schedule, as well as the team assignments for the afternoon activities. Hopefully the weather will cooperate and allow us to enjoy the activities outdoors!
+ 
+We look forward to seeing you there!
+ 
+Your RiboClub student representatives,
+Louis-Philippe & Andrea`,
+    date: "2026-06-22, 10:15",
     unread: true,
     tag: "University",
     tagColor: "#3b82f6",
+    folder: "Inbox",
+    replies: [
+      {
+        id: 1301,
+        from: "Louis-Philippe Chaumont",
+        email: "Louis-Philippe.Chaumont@usherbrooke.ca",
+        avatar: "LC",
+        body: `Dear RiboClub members,
+
+We are excited to invite you to the 2026 RiboClub Social Day on Thursday, June 25th, from 9:00 to 17:00 at the Manoir des Sables in Orford.
+
+Every summer, we gather to celebrate our recent achievements, welcome new members, and enjoy time together outside the lab. This year’s event features guest speakers in the morning followed by lunch and afternoon activities centered around our 2026 theme: Forensic Science.
+
+Please register here by June 8th. You can find the full schedule in the attached poster, and we encourage you to use this carpooling link if you can offer a ride. Don’t forget to share this invitation with your interns as well. Please share this invitation with your labmates in case they haven't received it.
+
+If you have any questions, please reach out to Andrea Rivera or Louis-Philippe Chaumont.
+
+We look forward to seeing you there!
+
+Best regards,
+The RiboClub Student Executive Committee`,
+        date: "2026-05-11, 13:51" 
+      }
+    ]
+  }, 
+  {
+    id: 14,
+    from: "Me",
+    email: "sherif.abou.elela@mail.ca",
+    avatar: "SAE",
+    to: "Lab Members", 
+    toEmail: "lab-list@mail.ca",
+    subject: "Lab meeting this week - Presentation schedule",
+    preview: "Me: Hi everyone, For this week's lab meeting...",
+    body: `Hi everyone,  
+
+For this week's lab meeting, Andrea will be presenting her latest results. Please ensure your progress reports are updated before the meeting.
+
+Attendance is mandatory.
+
+Sherif`,
+    date: "2026-06-23, 08:30",
+    unread: false,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Sent",
+    replies: []
   },
+  {
+    id: 15,
+    from: "LF",
+    email: "lf@usherbrooke.ca",
+    avatar: "LF",
+    to: "Me", 
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Social Day organization - Lack of support",
+    preview: "Leandro: Hi Sherif, I need to bring something to...",
+    body: `Hi Sherif,
+
+I need to bring something to your attention regarding the Social Day. Honestly, I have the distinct impression that I am the only one managing everything. I am not receiving any support from you, and it is becoming impossible to handle alongside my other assignments. 
+
+Can we please reassign some of the tasks?
+
+LF`,
+    date: "2026-06-22, 16:45",
+    unread: true,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Inbox",
+    replies: []
+  },
+  {
+    id: 16,
+    from: "Louis-Philippe Chaumont",
+    email: "Louis-Philippe.Chaumont@usherbrooke.ca",
+    avatar: "LC",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Quick detail regarding Social Day catering",
+    preview: "Louis-Philippe: Hi Sherif, quick question regarding the...",
+    body: `Hi Sherif,
+
+Quick question regarding the Social Day organization: do you know if the Manoir des Sables requires the final guest count for the catering service by tomorrow noon, or can we send it on Thursday morning? I can't find the specific clause in the contract you signed.
+
+Thanks,
+Louis-Philippe`,
+    date: "2026-06-22, 11:12",
+    unread: false,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Inbox",
+    replies: [
+      {
+        id: 1601,
+        from: "Me",
+        email: "sherif.abou.elela@mail.ca",
+        avatar: "SAE",
+        body: `Louis-Philippe,
+
+Manage it yourself. Honestly, it feels like you cannot do a single thing on your own without asking for my help. Figure it out with the venue directly and stop micro-managing me with these details.
+
+Sherif`,
+        date: "2026-06-22, 11:30"
+      }
+    ]
+  },
+  {
+    id: 17,
+    from: "KC",
+    email: "kc@usherbrooke.ca",
+    avatar: "KC",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Inquiry regarding RiboClub Blue Jacket eligibility",
+    preview: "KC: Dear Sherif, I am writing to you because...",
+    body: `Dear Sherif,
+
+I am writing to you because I still do not understand why I was not allowed to receive a RiboClub blue jacket when I joined the Riboclub. Everyone else seems to have gotten one automatically, and I find this quite unfair. 
+
+Could you please clarify the criteria for this?
+
+Best regards,
+KC`,
+    date: "2026-06-21, 14:18",
+    unread: true,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Inbox",
+    replies: []
+  },
+  {
+    id: 18,
+    from: "BC",
+    email: "bc@usherbrooke.ca",
+    avatar: "BC",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Noise level - Office wall",
+    preview: "BC: Sherif, could you please lower your voice...",
+    body: `Sherif,
+
+Could you please lower your voice when you are yelling at your students in your office? I can hear everything clearly through the wall, and it is making it very difficult to concentrate or hold my own meetings. 
+
+Thank you for understanding.
+
+BC`,
+    date: "2026-06-23, 08:55",
+    unread: true,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Inbox",
+    replies: []
+  }, 
+  {
+    id: 19,
+    from: "Frédérique Goulet",
+    email: "frederique.goulet@usherbrooke.ca",
+    avatar: "FG",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Feedback regarding today's figure review session",
+    preview: "Frédérique: Sherif, I am writing to express my...",
+    body: `Sherif,
+
+I am writing to express my deep discomfort regarding the feedback I received during today's poster presentation. 
+
+When you described my use of color gradients in my scientific figures as "emotional manipulation of data," I felt it was completely unfair and deeply unconstructive. Using standard color scales to clearly differentiate data sets is a basic formatting choice, not a deceptive tactic or an attempt to distort reality. 
+
+Comments like these are unnecessarily hostile and do not help me improve my work.
+
+Frédérique`,
+    date: "2025-09-24, 20:06",
+    unread: false,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Trash",
+    replies: []
+  }, 
+  {
+    id: 20,
+    from: "MB",
+    email: "mb@usherbrooke.ca",
+    avatar: "MB",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Committee meeting feedback - 3D charts",
+    preview: "Martin: Sherif, I am writing because...",
+    body: `Sherif,
+
+I am writing because I am deeply bothered by your behavior during this afternoon's meeting. 
+
+When you publicly criticized my student's presentation just because they used a 3D bar chart—going so far as to call it a "scientific crime and visual garbage"—you crossed a line. 
+
+There is absolutely no need to turn a simple formatting choice into a public humiliation. We can discuss data visualization standards with our students without resorting to this kind of hostility.
+
+MB`,
+    date: "2017-11-14, 16:22",
+    unread: false,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Trash",
+    replies: []
+  }, 
+  {
+    id: 21,
+    from: "Taha Azad",
+    email: "taha.azad@usherbrooke.ca",
+    avatar: "TA",
+    to: "IRCUS Members",
+    toEmail: "ircus-members@usherbrooke.ca",
+    subject: "Urgent: Additional cell culture room space needed",
+    preview: "Taha: Hello everyone, I hope you are all...",
+    body: `Hello everyone,
+
+I hope you are all doing well.
+
+Our team's ongoing projects have expanded significantly over the last few months, and we are currently facing a major bottleneck with our cell culture workflows. 
+
+I am writing to see if any lab within the IRCUS has an underutilized cell culture room, or additional biological safety cabinet space, that we could lease or share for the upcoming semester. Alternatively, if anyone knows of common space currently being cleared for this purpose, please let me know.
+
+Thank you in advance for your help and cooperation!
+
+Best regards,
+
+Taha Azad`,
+    date: "2026-06-23, 09:42",
+    unread: true,
+    tag: "University",
+    tagColor: "#3b82f6",
+    folder: "Inbox",
+    replies: []
+  }, 
+  {
+    id: 22,
+    from: "IGA Extra",
+    email: "circulaire@iga-infocourriel.ca",
+    avatar: "IGA",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "🍒 Votre circulaire IGA de la semaine : Économisez sur les arrivages de saison !",
+    preview: "Découvrez les offres de votre IGA Extra Sherbrooke...",
+    body: `IGA | Vive la bouffe !
+____________________________________________________________________
+
+Bonjour Sherif,
+
+Voici un aperçu des bas prix et exclusivités de la semaine dans votre IGA Extra de Sherbrooke (Boulevard Jacques-Cartier) :
+
+🎯 LES ARRIVAGES COMPTANT DE LA SEMAINE :
+• Cerises rouges sucrées, gros calibre : 2,99 $ / lb
+• Poitrines de poulet frais, format familial : 4,44 $ / lb
+• Filets de saumon de l'Atlantique frais : 11,99 $ / lb
+
+🎁 OFFRE SCÈNE+ EXCLUSIVE :
+Obtenez 500 points Scène+ (une valeur de 5 $) à l'achat de 3 produits participants de marque Compliments sélectionnés.
+
+[ VOIR LA CIRCULAIRE COMPLÈTE ]
+
+Merci de magasiner chez IGA !
+Cette semaine, profitez de la livraison gratuite pour toute commande en ligne de 75 $ ou plus avec le code : SHERBROOKE26.
+
+Pour modifier vos préférences ou vous désabonner, cliquez ici.`,
+    date: "2026-06-23, 07:05",
+    unread: true,
+    tag: "Publicity",
+    tagColor: "#f59e0b",
+    folder: "Inbox",
+    replies: []
+  },
+  {
+    id: 23,
+    from: "Théâtre Granada",
+    email: "billetterie@theatregranada.com",
+    avatar: "TG",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Confirmation d'achat - Vos billets pour la saison d'automne 🎭",
+    preview: "Merci pour votre achat ! Vos billets électroniques...",
+    body: `MERCI POUR VOTRE ACHAT !
+Théâtre Granada – 53 Wellington Nord, Sherbrooke
+____________________________________________________________________
+
+Bonjour Sherif,
+
+Votre commande de billets pour la saison d'automne a été traitée avec succès. Vous trouverez vos billets électroniques en pièce jointe à ce courriel (PDF).
+
+DÉTAILS DE LA COMMANDE :
+• Spectacle : Orchestre symphonique de Sherbrooke (OSS) - Grands Classiques
+• Date : Samedi 17 octobre 2026 à 20h00
+• Sièges : Section Loge Centrale, Rangée A, Sièges 12 et 14
+• Mode de livraison : Billet électronique (à présenter sur votre téléphone à l'entrée)
+
+INFORMATION IMPORTANTE :
+Les portes ouvrent 1 heure avant le début du spectacle. Le bar du Théâtre Granada sera ouvert et proposera une sélection de vins et de produits locaux.
+
+Au plaisir de vous accueillir,
+
+L'équipe de la billetterie
+Théâtre Granada`,
+    date: "2026-06-21, 18:22",
+    unread: false,
+    tag: "Personal",
+    tagColor: "#10b981",
+    folder: "Inbox",
+    replies: []
+  },
+  {
+    id: 24,
+    from: "Hydro-Québec",
+    email: "services-courriel@hydroquebec.com",
+    avatar: "HQ",
+    to: "Me",
+    toEmail: "sherif.abou.elela@mail.ca",
+    subject: "Votre portrait de consommation mensuel est disponible – Mai/Juin 2026",
+    preview: "Hydro-Québec: Découvrez l'analyse de votre...",
+    body: `Hydro-Québec ⚡
+
+Bonjour Sherif,
+
+Le portrait de consommation d'électricité pour votre résidence principale est maintenant disponible dans votre Espace client.
+
+EN BREF ce mois-ci :
+• Consommation totale : 640 kWh (en baisse de 8 % par rapport à la même période l'an dernier)
+• Coût estimé pour la période : 68,42 $
+• Température moyenne extérieure : 14,5 °C
+
+💡 CONSEIL DE LA SEMAINE :
+Avec le retour des journées plus chaudes, l'utilisation de ventilateurs de plafond combinée à un réglage de la climatisation à 24 °C permet de maintenir un excellent confort tout en réduisant vos coûts de climatisation de près de 15 %.
+
+[ ACCÉDER À MON ESPACE CLIENT ]
+
+Merci de votre confiance,
+L'équipe de la relation client d'Hydro-Québec`,
+    date: "2026-06-20, 10:11",
+    unread: false,
+    tag: "Personal",
+    tagColor: "#10b981",
+    folder: "Inbox",
+    replies: []
+  }
 ];
 
 const FOLDERS = [
-  { name: "Reception box", icon: "📥" },
+  { name: "Inbox", icon: "📥" },
   { name: "Sent", icon: "📤" },
-  { name: "Favorites", icon: "⭐" },
   { name: "Spam", icon: "🚫" },
   { name: "Trash", icon: "🗑️" },
 ];
 
 const { useState } = React;
 
+function getFormattedTimestamp() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+  return `${year}-${month}-${day}, ${hours}:${minutes}`;
+}
+
 function App() {
-  const [selected, setSelected] = useState(null);
-  const [activeFolder, setActiveFolder] = useState("Reception box");
+  const [emails, setEmails] = useState(INITIAL_EMAILS);
+  const [selectedId, setSelectedId] = useState(null);
+  const [activeFolder, setActiveFolder] = useState("Inbox");
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [emails, setEmails] = useState(EMAILS);
   const [composeOpen, setComposeOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  
+  const [newTo, setNewTo] = useState("");
+  const [newSubject, setNewSubject] = useState("");
+  const [newBody, setNewBody] = useState("");
+  const [replyBody, setReplyBody] = useState("");
 
-  const filteredEmails = emails.filter(e =>
-    e.from.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    e.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    e.preview.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const selectedEmail = emails.find(e => e.id === selectedId);
 
-  const unreadCount = emails.filter(e => e.unread).length;
+  // Tri décroissant basé sur la chaîne de caractères ISO-like "AAAA-MM-JJ, HH:MM"
+  const sortedEmails = [...emails].sort((a, b) => b.date.localeCompare(a.date));
 
-  function openEmail(email) {
-    setSelected(email);
-    setEmails(prev => prev.map(e => e.id === email.id ? { ...e, unread: false } : e));
+  const filteredEmails = sortedEmails.filter(e => {
+    const matchesFolder = e.folder === activeFolder;
+    const matchesSearch = 
+      e.from.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      e.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      e.body.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesFolder && matchesSearch;
+  });
+
+  const unreadCount = emails.filter(e => e.unread && e.folder === "Inbox").length;
+
+  function openEmail(emailId) {
+    setSelectedId(emailId);
+    setEmails(prev => prev.map(e => e.id === emailId ? { ...e, unread: false } : e));
+  }
+
+  function moveEmail(emailId, destFolder) {
+    setEmails(prev => prev.map(e => e.id === emailId ? { ...e, folder: destFolder } : e));
+    setSelectedId(null);
+  }
+
+  function handleSendNewMessage() {
+    if (!newTo || !newSubject || !newBody) return alert("Please fill in all fields");
+
+    const newEmail = {
+      id: Date.now(),
+      from: "Me",
+      email: "sherif.abou.elela@mail.ca",
+      avatar: "SAE",
+      subject: newSubject,
+      preview: newBody.substring(0, 50) + "...",
+      body: newBody,
+      date: getFormattedTimestamp(),
+      unread: false,
+      tag: "Sent",
+      tagColor: "#64748b",
+      folder: "Sent",
+      replies: []
+    };
+
+    setEmails([newEmail, ...emails]);
+    setComposeOpen(false);
+    setNewTo(""); setNewSubject(""); setNewBody("");
+    setActiveFolder("Sent");
+  }
+
+  function handleSendReply(parentEmailId) {
+    if (!replyBody.trim()) return;
+
+    const currentTimestamp = getFormattedTimestamp();
+    const newReply = {
+      id: Date.now(),
+      from: "Me",
+      email: "sherif.abou.elela@mail.ca",
+      avatar: "SAE",
+      body: replyBody,
+      date: currentTimestamp
+    };
+
+    setEmails(prev => prev.map(e => {
+      if (e.id === parentEmailId) {
+        return {
+          ...e,
+          preview: "Me: " + replyBody.substring(0, 40) + "...",
+          date: currentTimestamp, // Remonter le thread en haut de la pile à la réception d'une réponse
+          replies: [...e.replies, newReply]
+        };
+      }
+      return e;
+    }));
+
+    setReplyBody("");
   }
 
   return (
@@ -281,16 +977,16 @@ function App() {
       {/* Header */}
       <div style={{ background: "#1e293b", color: "white", padding: "0 20px", height: 56, display: "flex", alignItems: "center", gap: 16, flexShrink: 0 }}>
         <button onClick={() => setSidebarOpen(!sidebarOpen)} style={{ background: "none", border: "none", color: "white", fontSize: 20, cursor: "pointer", padding: "4px 8px" }}>☰</button>
-        <span style={{ fontWeight: 700, fontSize: 20 }}>📧 Mailbox </span>
+        <span style={{ fontWeight: 700, fontSize: 20 }}>📧 Mailbox</span>
         <div style={{ flex: 1, maxWidth: 500, margin: "0 auto" }}>
           <input
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            placeholder="Search..."
-            style={{ width: "100%", padding: "8px 16px", borderRadius: 24, border: "none", background: "#334155", color: "white", fontSize: 14, outline: "none", boxSizing: "border-box" }}
+            placeholder={`Search in ${activeFolder}...`}
+            style={{ width: "100%", padding: "8px 16px", borderRadius: 24, border: "none", background: "#334155", color: "white", fontSize: 14, outline: "none" }}
           />
         </div>
-        <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14 }}>SAE</div>
+        <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, flexShrink: 0 }}>SAE</div>
       </div>
 
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
@@ -303,99 +999,140 @@ function App() {
               </button>
             </div>
             {FOLDERS.map(f => (
-              <div key={f.name} onClick={() => { setActiveFolder(f.name); setSelected(null); }}
+              <div key={f.name} onClick={() => { setActiveFolder(f.name); setSelectedId(null); }}
                 style={{ padding: "10px 16px", cursor: "pointer", display: "flex", alignItems: "center", gap: 10, borderRadius: 6, margin: "1px 8px", background: activeFolder === f.name ? "#334155" : "transparent", color: activeFolder === f.name ? "white" : "#94a3b8", fontSize: 14 }}>
                 <span>{f.icon}</span>
                 <span style={{ flex: 1 }}>{f.name}</span>
-                {f.name === "Reception box" && unreadCount > 0 && (
+                {f.name === "Inbox" && unreadCount > 0 && (
                   <span style={{ background: "#3b82f6", color: "white", borderRadius: 12, padding: "1px 8px", fontSize: 12, fontWeight: 700 }}>{unreadCount}</span>
                 )}
               </div>
             ))}
-            <div style={{ marginTop: "auto", padding: 16, fontSize: 12, color: "#475569" }}>sherif.abou.elela@mail.ca</div>
+            <div style={{ marginTop: "auto", padding: 16, fontSize: 12, color: "#64748b", borderTop: "1px solid #334155", wordBreak: "break-all" }}>sherif.abou.elela@mail.ca</div>
           </div>
         )}
 
         {/* Email list */}
-        <div style={{ width: selected ? 320 : "100%", minWidth: 260, background: "white", borderRight: "1px solid #e2e8f0", overflowY: "auto", flexShrink: 0 }}>
-          <div style={{ padding: "16px", borderBottom: "1px solid #e2e8f0" }}>
-            <span style={{ fontWeight: 700, fontSize: 15, color: "#1e293b" }}>
-              {activeFolder} {unreadCount > 0 && <span style={{ color: "#64748b", fontWeight: 400, fontSize: 13 }}>· {unreadCount} unread</span>}
-            </span>
+        <div style={{ width: selectedEmail ? 350 : "100%", minWidth: 260, background: "white", borderRight: "1px solid #e2e8f0", overflowY: "auto", flexShrink: 0 }}>
+          <div style={{ padding: "16px", borderBottom: "1px solid #e2e8f0", fontWeight: 700, fontSize: 15, color: "#1e293b" }}>
+            {activeFolder} ({filteredEmails.length})
           </div>
           {filteredEmails.length === 0 && (
-            <div style={{ padding: 32, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>Aucun e-mail trouvé.</div>
+            <div style={{ padding: 32, textAlign: "center", color: "#94a3b8", fontSize: 14 }}>Folder is empty.</div>
           )}
           {filteredEmails.map(email => (
-            <div key={email.id} onClick={() => openEmail(email)}
-              style={{ padding: "14px 16px", borderBottom: "1px solid #f1f5f9", cursor: "pointer", background: selected?.id === email.id ? "#eff6ff" : email.unread ? "#f8fafc" : "white", borderLeft: `3px solid ${selected?.id === email.id ? "#3b82f6" : "transparent"}` }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ width: 36, height: 36, borderRadius: "50%", background: `hsl(${email.id * 47 + 180}, 55%, 52%)`, display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: 700, fontSize: 12, flexShrink: 0 }}>{email.avatar}</div>
+            <div key={email.id} onClick={() => openEmail(email.id)}
+              style={{ padding: "14px 16px", borderBottom: "1px solid #f1f5f9", cursor: "pointer", background: selectedId === email.id ? "#eff6ff" : email.unread ? "#f8fafc" : "white" }}>
+              <div style={{ display: "flex", gap: 10 }}>
+                <div style={{ width: 36, height: 36, borderRadius: "50%", background: email.from === "Me" ? "#64748b" : "#6366f1", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: 700, fontSize: 12 }}>{email.avatar}</div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontWeight: email.unread ? 700 : 500, fontSize: 14, color: "#1e293b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{email.from}</span>
-                    <span style={{ fontSize: 11, color: "#94a3b8", flexShrink: 0, marginLeft: 8 }}>{email.date}</span>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: 'baseline', gap: 4 }}>
+                    <span style={{ fontWeight: email.unread ? 700 : 500, fontSize: 14, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{email.from}</span>
+                    <span style={{ fontSize: 11, color: "#94a3b8", whiteSpace: "nowrap" }}>{email.date}</span>
                   </div>
-                  <div style={{ fontSize: 13, color: email.unread ? "#1e293b" : "#475569", fontWeight: email.unread ? 600 : 400, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{email.subject}</div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 2 }}>
-                    <span style={{ fontSize: 12, color: "#94a3b8", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1 }}>{email.preview}</span>
-                    <span style={{ fontSize: 11, padding: "1px 7px", borderRadius: 10, background: email.tagColor + "20", color: email.tagColor, fontWeight: 600, flexShrink: 0 }}>{email.tag}</span>
+                  <div style={{ fontSize: 13, fontWeight: email.unread ? 600 : 400, textOverflow:"ellipsis", overflow:"hidden", whiteSpace:"nowrap" }}>{email.subject}</div>
+                  
+                  {/* ZONE APERÇU MODIFIÉE POUR INCLURE LE TAG */}
+                  <div style={{ fontSize: 12, color: "#64748b", display: "flex", flexDirection: "column", gap: 4, marginTop: 2 }}>
+                    <div style={{ textOverflow:"ellipsis", overflow:"hidden", whiteSpace:"nowrap" }}>
+                      {email.replies.length > 0 && <span style={{color:"#3b82f6", fontWeight:700}}>[{email.replies.length + 1}] </span>}
+                      {email.preview}
+                    </div>
+                    {email.tag && (
+                      <span style={{ backgroundColor: email.tagColor || "#64748b", color: "white", padding: "1px 6px", borderRadius: 4, fontSize: 10, fontWeight: 700, width: "fit-content" }}>
+                        {email.tag}
+                      </span>
+                    )}
                   </div>
+
                 </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Email detail */}
-        {selected ? (
-          <div style={{ flex: 1, background: "white", overflowY: "auto", padding: "32px 40px", minWidth: 0 }}>
-            <div style={{ maxWidth: 700 }}>
-              <button onClick={() => setSelected(null)} style={{ background: "none", border: "1px solid #e2e8f0", padding: "6px 14px", borderRadius: 6, cursor: "pointer", fontSize: 13, color: "#475569", marginBottom: 24 }}>← Retour</button>
-              <h1 style={{ fontSize: 22, fontWeight: 700, color: "#1e293b", margin: "0 0 20px" }}>{selected.subject}</h1>
-              <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 28, paddingBottom: 20, borderBottom: "1px solid #f1f5f9" }}>
-                <div style={{ width: 44, height: 44, borderRadius: "50%", background: `hsl(${selected.id * 47 + 180}, 55%, 52%)`, display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: 700, fontSize: 14, flexShrink: 0 }}>{selected.avatar}</div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontWeight: 600, color: "#1e293b", fontSize: 15 }}>{selected.from}</div>
-                  <div style={{ fontSize: 13, color: "#64748b" }}>{selected.email}</div>
-                </div>
-                <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: 13, color: "#64748b" }}>{selected.date}</div>
-                  <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 10, background: selected.tagColor + "20", color: selected.tagColor, fontWeight: 600 }}>{selected.tag}</span>
-                </div>
+        {/* Email detail & THREADS */}
+        {selectedEmail ? (
+          <div style={{ flex: 1, background: "white", overflowY: "auto", padding: "30px", minWidth: 0 }}>
+            <div style={{ maxWidth: 700, margin: "0 auto" }}>
+              <button onClick={() => setSelectedId(null)} style={{ background: "none", border: "1px solid #e2e8f0", padding: "6px 14px", borderRadius: 6, cursor: "pointer", marginBottom: 20 }}>← Back</button>
+              
+              {/* ZONE DU SUJET MODIFIÉE POUR INTEGRER LE BADGE DE TAG PRINCIPAL */}
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20, flexWrap: "wrap" }}>
+                <h1 style={{ fontSize: 20, fontWeight: 700 }}>{selectedEmail.subject}</h1>
+                {selectedEmail.tag && (
+                  <span style={{ backgroundColor: selectedEmail.tagColor || "#64748b", color: "white", padding: "4px 10px", borderRadius: 12, fontSize: 11, fontWeight: 700 }}>
+                    {selectedEmail.tag}
+                  </span>
+                )}
               </div>
-              <div style={{ fontSize: 15, color: "#374151", lineHeight: 1.8, whiteSpace: "pre-wrap" }}>{selected.body}</div>
-              <div style={{ marginTop: 32, display: "flex", gap: 10 }}>
-                <button style={{ padding: "10px 20px", background: "#3b82f6", color: "white", border: "none", borderRadius: 8, fontWeight: 600, cursor: "pointer", fontSize: 14 }}>↩ Répondre</button>
-                <button style={{ padding: "10px 20px", background: "white", color: "#374151", border: "1px solid #e2e8f0", borderRadius: 8, fontWeight: 600, cursor: "pointer", fontSize: 14 }}>↪ Transférer</button>
-                <button style={{ padding: "10px 20px", background: "white", color: "#ef4444", border: "1px solid #fecaca", borderRadius: 8, fontWeight: 600, cursor: "pointer", fontSize: 14, marginLeft: "auto" }}>🗑️ Supprimer</button>
+              
+              <div style={{ display: "flex", gap: 8, marginBottom: 20, paddingBottom: 10, borderBottom: "1px solid #e2e8f0" }}>
+                {activeFolder !== "Inbox" && <button onClick={() => moveEmail(selectedEmail.id, "Inbox")} style={{ padding: "6px 12px", borderRadius: 4, border: "1px solid #ccc", cursor:"pointer" }}>📥 Move to Inbox</button>}
+                {activeFolder !== "Spam" && <button onClick={() => moveEmail(selectedEmail.id, "Spam")} style={{ padding: "6px 12px", borderRadius: 4, border: "1px solid #ccc", cursor:"pointer" }}>🚫 Mark Spam</button>}
+                {activeFolder !== "Trash" && <button onClick={() => moveEmail(selectedEmail.id, "Trash")} style={{ padding: "6px 12px", borderRadius: 4, border: "1px solid #ccc", cursor:"pointer", backgroundColor: "#fee2e2", color: "#ef4444" }}>🗑️ Delete</button>}
               </div>
+
+              {/* Historique des réponses imbriquées (Ordre chronologique ascendant à l'intérieur du fil) */}
+              {selectedEmail.replies.map((reply) => (
+                <div key={reply.id} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 8, padding: 16, marginBottom: 16 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8, fontSize: 13, color: "#64748b" }}>
+                    <div><strong>{reply.from}</strong> &lt;{reply.email}&gt;</div>
+                    <div>{reply.date}</div>
+                  </div>
+                  <div style={{ whiteSpace: "pre-wrap", fontSize: 14, color: "#334155" }}>{reply.body}</div>
+                </div>
+              ))}
+
+              {/* Message Actuel ou Dernier Message Reçu */}
+              <div style={{ border: "1px solid #cbd5e1", borderRadius: 8, padding: 20, marginBottom: 24, boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12, fontSize: 13, color: "#64748b" }}>
+                  <div>
+                    <strong>{selectedEmail.from}</strong> &lt;{selectedEmail.email}&gt;
+                    <div style={{ marginTop: 2 }}>To: {Array.isArray(selectedEmail.to) ? selectedEmail.to.join(', ') : selectedEmail.to}</div>
+                  </div>
+                  <div style={{ textAlign: "right" }}>{selectedEmail.date}</div>
+                </div>
+                <div style={{ whiteSpace: "pre-wrap", fontSize: 15, color: "#1e293b", lineHeight: 1.5 }}>{selectedEmail.body}</div>
+              </div>
+
+              {/* Zone de réponse rapide */}
+              {activeFolder !== "Trash" && (
+                <div style={{ marginTop: 20 }}>
+                  <textarea
+                    value={replyBody}
+                    onChange={e => setReplyBody(e.target.value)}
+                    placeholder={`Reply to ${selectedEmail.from}...`}
+                    rows="4"
+                    style={{ width: "100%", padding: 12, borderRadius: 8, border: "1px solid #cbd5e1", outline: "none", fontSize: 14, resize: "vertical" }}
+                  />
+                  <button onClick={() => handleSendReply(selectedEmail.id)} style={{ marginTop: 8, padding: "8px 20px", background: "#3b82f6", color: "white", border: "none", borderRadius: 6, fontWeight: 600, cursor: "pointer" }}>
+                    ↪️ Send Reply
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         ) : (
-          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", background: "#f8fafc", color: "#94a3b8" }}>
-            <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: 48, marginBottom: 12 }}>📭</div>
-              <div style={{ fontSize: 16, fontWeight: 500 }}>Sélectionnez un e-mail pour le lire</div>
-            </div>
+          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", color: "#94a3b8", fontSize: 15 }}>
+            Select an email to view its content.
           </div>
         )}
       </div>
 
-      {/* Compose modal */}
+      {/* Modal - Composer un message */}
       {composeOpen && (
-        <div style={{ position: "fixed", bottom: 20, right: 20, width: 480, background: "white", borderRadius: 12, boxShadow: "0 20px 60px rgba(0,0,0,0.2)", zIndex: 100, overflow: "hidden" }}>
-          <div style={{ background: "#1e293b", color: "white", padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontWeight: 600 }}>Nouveau message</span>
+        <div style={{ position: "fixed", bottom: 20, right: 20, width: 500, background: "white", borderRadius: 12, boxShadow: "0 10px 25px rgba(0,0,0,0.15)", border: "1px solid #cbd5e1", display: "flex", flexDirection: "column", zIndex: 100 }}>
+          <div style={{ background: "#1e293b", color: "white", padding: "12px 16px", borderTopLeftRadius: 11, borderTopRightRadius: 11, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span style={{ fontWeight: 600, fontSize: 14 }}>New Message</span>
             <button onClick={() => setComposeOpen(false)} style={{ background: "none", border: "none", color: "white", fontSize: 18, cursor: "pointer" }}>✕</button>
           </div>
           <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
-            <input placeholder="À" style={{ padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 6, fontSize: 14, outline: "none" }} />
-            <input placeholder="Objet" style={{ padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 6, fontSize: 14, outline: "none" }} />
-            <textarea placeholder="Rédigez votre message..." rows={6} style={{ padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 6, fontSize: 14, resize: "vertical", outline: "none", fontFamily: "inherit" }} />
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
-              <button onClick={() => setComposeOpen(false)} style={{ padding: "8px 16px", border: "1px solid #e2e8f0", borderRadius: 6, cursor: "pointer", fontSize: 14, background: "white" }}>Annuler</button>
-              <button style={{ padding: "8px 20px", background: "#3b82f6", color: "white", border: "none", borderRadius: 6, fontWeight: 600, cursor: "pointer", fontSize: 14 }}>Envoyer ✉️</button>
+            <input value={newTo} onChange={e => setNewTo(e.target.value)} placeholder="To (email address)" style={{ width: "100%", padding: 8, border: "none", borderBottom: "1px solid #e2e8f0", outline: "none", fontSize: 14 }} />
+            <input value={newSubject} onChange={e => setNewSubject(e.target.value)} placeholder="Subject" style={{ width: "100%", padding: 8, border: "none", borderBottom: "1px solid #e2e8f0", outline: "none", fontSize: 14 }} />
+            <textarea value={newBody} onChange={e => setNewBody(e.target.value)} placeholder="Write your message here..." rows="10" style={{ width: "100%", padding: 8, border: "none", outline: "none", fontSize: 14, resize: "none" }} />
+            <div style={{ display: "flex", justifyContent: "flex-end", paddingTop: 10, borderTop: "1px solid #e2e8f0" }}>
+              <button onClick={handleSendNewMessage} style={{ padding: "8px 24px", background: "#3b82f6", color: "white", border: "none", borderRadius: 6, fontWeight: 600, fontSize: 14, cursor: "pointer" }}>Send</button>
             </div>
           </div>
         </div>
@@ -404,7 +1141,8 @@ function App() {
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
   </script>
 </body>
 </html>
